@@ -235,7 +235,7 @@ fieldset{border:0}
   .hero-grid,.who,.quotes,.about-grid,.scorer{grid-template-columns:1fr}
   .hero-visual{min-height:0}
   .hero-video,.hero-visual::after{display:none}
-  .hero .card{position:relative;width:100%;max-width:520px}
+  .hero .card{position:relative;left:0;bottom:0;width:100%;max-width:520px}
   .ladder{grid-template-columns:1fr 1fr}
   .rung:nth-child(3){border-left:0}
   .rung:nth-child(n+3){border-top:1px solid var(--line)}
