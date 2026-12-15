@@ -343,3 +343,4 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .day1 li::marker{color:var(--gold);font-family:var(--display);font-weight:800}
 @media (max-width:980px){.page-split{grid-template-columns:1fr}.split-img{display:none}}
 .rung .per{font-size:.85rem;color:var(--dim);margin:-6px 0 14px}
+.hero-grid>*{min-width:0}
