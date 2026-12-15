@@ -69,13 +69,13 @@ p+p{margin-top:1em}
 .hero h1{margin-bottom:26px}
 .hero h1 .line2{display:block;color:var(--gold)}
 .hero .lede{margin-bottom:34px}
-.hero-visual{position:relative;min-height:620px}
+.hero-visual{position:relative;display:flex;justify-content:flex-end}
 .hero-video{position:absolute;right:0;top:0;width:100%;height:auto;aspect-ratio:4/5;max-height:640px;object-fit:cover;object-position:28% 60%;border-radius:4px;transform:scaleX(-1)}
-.hero-visual::after{content:"";position:absolute;right:0;top:0;width:100%;aspect-ratio:4/5;max-height:640px;border-radius:4px;background:linear-gradient(200deg,transparent 40%,rgba(5,5,5,.75));pointer-events:none}
+/* removed photo overlay */.hero-visual-unused::after{content:"";position:absolute;right:0;top:0;width:100%;aspect-ratio:4/5;max-height:640px;border-radius:4px;background:linear-gradient(200deg,transparent 40%,rgba(5,5,5,.75));pointer-events:none}
 
 /* the scorecard: ARA's signature element */
 .card{position:relative;z-index:2;background:var(--graphite);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
-.hero .card{position:absolute;left:-28px;bottom:-24px;width:min(390px,78%)}
+.hero .card{position:relative;width:100%;max-width:470px}
 .hero .sheet th,.hero .sheet td{padding-left:12px;padding-right:12px}
 .hero .sheet td:first-child{white-space:nowrap;font-size:.9rem}
 .hero .sheet td.delta{width:auto}
