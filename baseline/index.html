@@ -148,11 +148,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Get your report<br>and starter week.</h2>
-      <p class="lede">Four quick answers so the plan fits your life. Then send it by email or Instagram, whichever you use more.</p>
+      <p class="lede">A few quick answers so the plan fits your life. Then send it by email or Instagram, whichever you use more.</p>
     </div>
     <form class="form" id="send-form" style="max-width:820px" novalidate>
       <div class="scorer" style="gap:0 24px">
         <div class="field"><label for="name">First name</label><input id="name" type="text" autocomplete="given-name"></div>
+        <div class="field"><label for="email">Email (for your report)</label><input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com"></div>
         <div class="field"><label for="sport">Sport you played growing up</label><input id="sport" type="text" placeholder="Football, soccer, track..."></div>
         <div class="field"><label for="goal">Your goal right now</label><input id="goal" type="text" placeholder="Run a half, get strong again, rec league..."></div>
         <div class="field"><label for="days">Days a week you can train</label>
@@ -167,7 +168,7 @@
           <button class="btn btn-ghost" type="button" id="send-ig">Send on Instagram</button>
         </div>
         <p class="copied" id="copied"></p>
-        <p class="small">Email opens your mail app with everything filled in. Instagram copies your results so you can paste them into a DM to @alwaysreddyathletics.</p>
+        <p class="small">We send your report and starter week to this email, plus an occasional training tip. Ask to be taken off any time. Email opens your mail app with everything filled in. Instagram copies your results so you can paste them into a DM to @alwaysreddyathletics.</p>
       </div>
     </form>
   </div>
@@ -276,6 +277,7 @@
     if (weak) L.push('Weakest area: ' + weak);
     L.push('');
     L.push('Name: ' + (val('name') || '-'));
+    L.push('Email: ' + (val('email') || '-'));
     L.push('Sport growing up: ' + (val('sport') || '-'));
     L.push('Goal: ' + (val('goal') || '-'));
     L.push('Days a week: ' + (val('days') || '-'));
@@ -284,9 +286,18 @@
     msg = L.join('\n');
     document.getElementById('send-email').href = 'mailto:alwaysreddyathletics@gmail.com?subject=' + encodeURIComponent('My athletic baseline' + (val('name') ? ' - ' + val('name') : '')) + '&body=' + encodeURIComponent(msg);
   }
+  function emailOk(){
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'));
+    var e = document.getElementById('email');
+    e.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) { document.getElementById('copied').textContent = 'Add your email first so we can send your report.'; e.focus(); }
+    return ok;
+  }
+  document.getElementById('send-email').addEventListener('click', function(ev){ if (!emailOk()) ev.preventDefault(); });
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   document.getElementById('send-ig').addEventListener('click', function(){
+    if (!emailOk()) return;
     var done = function(){ document.getElementById('copied').textContent = 'Copied. Paste it into the DM that just opened.'; window.open('https://ig.me/m/alwaysreddyathletics', '_blank', 'noopener'); };
     if (navigator.clipboard) navigator.clipboard.writeText(msg).then(done, function(){ document.getElementById('copied').textContent = 'Copy failed. Use Email my results instead.'; });
     else done();
