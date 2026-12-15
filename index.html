@@ -57,9 +57,10 @@
         <a class="btn btn-ghost" href="#block">See the Performance Block</a>
       </div>
       <p class="btn-note">Free. No card. Your report and starter week arrive within 24 hours.</p>
+      <p class="proof"><span>Clients have run a first 5K at 63 and a first half marathon.</span></p>
     </div>
     <div class="hero-visual">
-      <video class="hero-video" src="/assets/video/training-reel.mp4" poster="/assets/video/training-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="hero-video" data-src="/assets/video/training-reel.mp4" poster="/assets/video/training-reel-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="card" role="figure" aria-label="Example baseline and week-12 retest">
         <div class="card-head"><span class="card-title">Example retest</span><span class="card-sub">Week 1 vs week 12</span></div>
         <table class="sheet">
@@ -89,7 +90,7 @@
 
 <section class="sec">
   <div class="wrap who">
-    <div class="who-img"><img src="/assets/tyler-run-2.jpg" alt="Coach Tyler running along the river in Pittsburgh" loading="lazy" width="1080" height="1920"></div>
+    <div class="who-img"><picture><source srcset="/assets/tyler-run-2.webp" type="image/webp"><img src="/assets/tyler-run-2.jpg" alt="Coach Tyler running along the river in Pittsburgh" loading="lazy" width="1080" height="1920"></picture></div>
     <div>
       <h2>You used to train for something.</h2>
       <p class="lede" style="margin-top:22px">Then work took over. ARA is built for the person who played growing up, sits at a desk now, and wants to feel like an athlete again without a two-hour-a-day plan.</p>
@@ -153,11 +154,34 @@
       <div class="week-ruler" aria-hidden="true">
         <div class="wk key">1</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div><div class="wk">10</div><div class="wk">11</div><div class="wk key">12</div>
       </div>
+      <div class="block-grid">
       <div class="week-notes">
         <div><div class="when">Day 0</div><h3>5-minute intake</h3><p>Your goal, schedule, equipment and training history.</p></div>
         <div><div class="when">Within 48 hours</div><h3>Your plan and tracker</h3><p>Strength, conditioning, mobility and running programmed together, on a private page you log from.</p></div>
         <div><div class="when">Weeks 1 to 11</div><h3>Train the plan</h3><p>Sessions fit your week. If something doesn't fit your life, I rebuild it at no cost.</p></div>
         <div><div class="when">Week 12</div><h3>Retest</h3><p>The same five tests as day one. Your numbers side by side.</p></div>
+      </div>
+        <figure class="phone" aria-label="Example of the ARA training tracker">
+          <div class="phone-screen">
+            <div class="ph-top"><span>Your plan</span><span>Week 3 of 12</span></div>
+            <div class="ph-bar"><i style="width:25%"></i></div>
+            <div class="ph-days"><b class="done">M</b><b class="today">T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b></div>
+            <div class="ph-card">
+              <div class="ph-when">Today, 40 min</div>
+              <div class="ph-title">Strength A</div>
+              <ul>
+                <li class="ok">Goblet squat <em>4 x 8</em></li>
+                <li class="ok">Dumbbell RDL <em>3 x 8</em></li>
+                <li>Single-arm row <em>3 x 10</em></li>
+                <li>Farmer carry <em>3 x 40 m</em></li>
+                <li>Hip flow <em>6 min</em></li>
+              </ul>
+              <div class="ph-btn">Log session</div>
+            </div>
+            <div class="ph-next"><span>Thursday</span>Tempo run, 25 min</div>
+          </div>
+          <figcaption>Your tracker: open it, see today's session, log it.</figcaption>
+        </figure>
       </div>
       <div class="btn-row" style="margin-top:44px">
         <a class="btn btn-gold" href="https://buy.stripe.com/9B65kEehg6pG7ce6Gf1ZS0f">Start my Performance Block, $97</a>
@@ -216,7 +240,7 @@
 </section>
 
 <section class="closing">
-  <img src="/assets/tyler-run-1.jpg" alt="">
+  <picture><source srcset="/assets/tyler-run-1.webp" type="image/webp"><img src="/assets/tyler-run-1.jpg" alt="" loading="lazy"></picture>
   <div class="wrap">
     <h2>Twenty minutes tells you where you stand.</h2>
     <p class="lede">Take the free baseline today. Retest in twelve weeks.</p>
@@ -228,6 +252,7 @@
 </section>
 
 </main>
+<a class="mbar btn btn-gold" href="/baseline/">Take the free baseline test</a>
 <footer class="foot">
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-mark">AR</span>Always Reddy Athletics</a>

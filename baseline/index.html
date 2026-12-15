@@ -45,13 +45,19 @@
 <main>
 
 <section class="page-hero">
-  <div class="wrap">
+  <div class="wrap page-split">
+    <div>
     <h1>The free athletic baseline.</h1>
     <p class="lede">Five tests, about 20 minutes, no equipment beyond a timer and a tape measure. Score yourself below, then send your numbers. Within 24 hours you get a full report, your weakest area, and a 1-week starter plan built around your work schedule.</p>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-gold" href="#score">Score my numbers</a>
       <a class="btn btn-ghost" href="#tests">How to run the tests</a>
     </div>
+    <ul class="facts-row">
+      <li><b>5</b>tests</li><li><b>20</b>minutes</li><li><b>$0</b>no card</li><li><b>24h</b>to your plan</li>
+    </ul>
+    </div>
+    <picture class="split-img"><source srcset="/assets/tyler-run-2.webp" type="image/webp"><img src="/assets/tyler-run-2.jpg" alt="Coach Tyler running through Pittsburgh" width="1080" height="1920"></picture>
   </div>
 </section>
 
@@ -125,6 +131,12 @@
             </tbody>
           </table>
           <div class="weak"><span class="small">Your weakest area</span><b id="weakest">Enter your numbers</b></div>
+          <div class="day1" id="day1" hidden>
+            <div class="small">Try this today</div>
+            <div class="day1-title" id="day1-title"></div>
+            <ol id="day1-list"></ol>
+            <p class="small">Warm up for 5 minutes first. Your full starter week comes with your report.</p>
+          </div>
         </div>
         <a class="btn btn-gold" href="#send">Get my report and starter week</a>
       </div>
@@ -198,6 +210,13 @@
     f:{mile:[630,480], push:[10,25], jump:[58,72], plank:[60,120]}
   };
   var AREA = {jump:'Power', push:'Upper-body strength', plank:'Core strength', toe:'Mobility', mile:'Engine (conditioning)'};
+  var DAY1 = {
+    jump: ['Day 1: power', function(s){ return ['Broad jumps: 4 sets of 3, full rest','Dumbbell or kettlebell swings: 4 x 10','Split squats: 3 x 8 each leg','A-skips: 3 x 20 yards']; }],
+    push: ['Day 1: upper-body strength', function(s){ var h = Math.max(3, Math.round((s.push ? s.push.v : 10)/2)); return ['Push-ups: 5 sets of ' + h + ' (half your max), 90s rest','Dumbbell floor press: 3 x 10','Single-arm row: 3 x 10 each side','Plank shoulder taps: 3 x 20']; }],
+    plank: ['Day 1: core strength', function(s){ var h = Math.max(15, Math.round((s.plank ? s.plank.v : 40)/2)); return ['Plank: 3 holds of ' + h + 's (half your max)','Dead bugs: 3 x 8 each side','Side plank: 3 x 30s each side','Suitcase carry: 3 x 40 yards each side']; }],
+    toe: ['Day 1: mobility', function(){ return ['90/90 hip switches: 2 minutes','World\'s greatest stretch: 5 each side','Couch stretch: 60s each side','Hamstring floss: 2 x 10 each leg','Slow toe-touch reach, knees soft: 2 x 10']; }],
+    mile: ['Day 1: engine', function(){ return ['Easy jog: 10 minutes','6 rounds: 1 minute hard, 90 seconds easy jog or walk','Easy cool-down: 5 minutes']; }]
+  };
   var NAMES = ['Rebuild','Solid','Athletic'], CLS = ['r','s','a'];
   function num(id){ var v = document.getElementById(id).value; return v === '' ? null : Math.max(0, parseFloat(v)); }
   function mmss(t){ var m = Math.floor(t/60), s = Math.round(t%60); return m + ':' + (s<10?'0':'') + s; }
@@ -236,6 +255,13 @@
     });
     document.getElementById('filled').textContent = n + ' of 5 tests';
     document.getElementById('weakest').textContent = n < 5 ? (n ? 'Finish all five tests' : 'Enter your numbers') : AREA[worst];
+    var d1 = document.getElementById('day1');
+    if (n === 5) {
+      d1.hidden = false;
+      document.getElementById('day1-title').textContent = DAY1[worst][0];
+      var ol = document.getElementById('day1-list'); ol.innerHTML = '';
+      DAY1[worst][1](s).forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    } else d1.hidden = true;
     buildMessage(s, n === 5 ? AREA[worst] : null);
   }
   var msg = '';

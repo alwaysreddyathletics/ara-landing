@@ -15,6 +15,28 @@
     });
   }
 
+  // Sticky mobile CTA: shows once the hero's buttons scroll away
+  var mbar = document.querySelector('.mbar');
+  var heroCta = document.querySelector('.hero .btn-row, .page-hero .btn-row');
+  if (mbar && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-mbar');
+    var last = document.querySelector('.closing, .foot');
+    var seenHero = true, seenEnd = false;
+    var upd = function () { mbar.classList.toggle('show', !seenHero && !seenEnd); };
+    if (heroCta) new IntersectionObserver(function (e) { seenHero = e[0].isIntersecting; upd(); }).observe(heroCta);
+    else seenHero = false;
+    if (last) new IntersectionObserver(function (e) { seenEnd = e[0].isIntersecting; upd(); }).observe(last);
+  }
+
+  // Hero video only loads on wide screens
+  var vid = document.querySelector('video[data-src]');
+  if (vid && window.matchMedia('(min-width: 981px)').matches) {
+    vid.src = vid.dataset.src;
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      vid.autoplay = true; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+  }
+
   // One moment of motion: the example retest numbers count up once on load.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cells = document.querySelectorAll('[data-from][data-to]');
