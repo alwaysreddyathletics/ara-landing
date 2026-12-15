@@ -237,10 +237,12 @@
   // returns a score 0-2.99: tier plus progress toward the next tier
   function tier(v, cut, higherBetter){
     var lo = cut[0], hi = cut[1];
+    // below Solid: progress toward Solid as a ratio (time: cutoff/time, reps: reps/cutoff)
+    var below = higherBetter ? v/lo : lo/v;
     if (!higherBetter) { v = -v; lo = -lo; hi = -hi; }
     if (v >= hi) return 2 + Math.min(.99, (v-hi)/Math.abs(hi-lo));
     if (v >= lo) return 1 + (v-lo)/(hi-lo);
-    return Math.max(0, v/lo) * .99;
+    return Math.max(0, Math.min(1, below)) * .99;
   }
   function render(){
     var s = state(), keys = ['jump','push','plank','toe','mile'], n = 0, worst = null;
