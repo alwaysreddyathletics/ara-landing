@@ -98,7 +98,7 @@ p+p{margin-top:1em}
 /* who */
 .who{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
 .who-img{position:relative}
-.who-img img{width:100%;height:auto;object-position:50% 70%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(.25)}
+.who-img img{width:100%;height:auto;object-position:24% 55%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .who-list{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
 .who-list li{padding:20px 0 20px 44px;border-bottom:1px solid var(--line);position:relative;font-size:1.08rem;color:#ddd7cd}
 .who-list li::before{content:"";position:absolute;left:0;top:28px;width:24px;height:3px;background:var(--gold)}
@@ -158,7 +158,7 @@ cite b{color:var(--chalk);font-weight:600}
 
 /* closing */
 .closing{position:relative;padding:150px 0;text-align:center;overflow:hidden;border-top:1px solid var(--line)}
-.closing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.5)}
+.closing picture{position:absolute;inset:0}.closing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;opacity:.42}
 .closing .wrap{position:relative}
 .closing h2{max-width:13em;margin:0 auto 22px}
 .closing .lede{margin:0 auto 34px}
@@ -329,7 +329,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   body.has-mbar .foot{padding-bottom:100px}
 }
 .page-split{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center}
-.split-img img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 65%;border-radius:4px;filter:grayscale(.25)}
+.split-img img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 65%;border-radius:4px}
 .facts-row{list-style:none;display:flex;gap:0;margin-top:40px;border-top:1px solid var(--line);max-width:600px}
 .facts-row li{flex:1;padding:18px 0 0;color:var(--dim);font-size:.9rem}
 .facts-row b{display:block;font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;color:var(--chalk)}
