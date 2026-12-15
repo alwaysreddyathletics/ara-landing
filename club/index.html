@@ -1,293 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rebuild Club — $29/mo | Always Reddy Athletics</title>
-<meta name="description" content="Monthly performance programming for former athletes with desk jobs — strength, conditioning, mobility, and running — with quarterly retests. $29/mo. First month free for Performance Block buyers.">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root { --black:#0a0a0a; --white:#f4f2ef; --muted:#888; --accent:#c8a96e; --accent-dark:#a8893e; }
-  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'Barlow',sans-serif; background:var(--black); color:var(--white); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  h1,h2,h3,h4 { font-family:'Barlow Condensed',sans-serif; line-height:1.05; letter-spacing:-0.01em; text-transform:uppercase; }
-  em { font-style:normal; color:var(--accent); }
-  .container { max-width:1100px; margin:0 auto; padding:0 20px; }
-  section { padding:80px 0; }
-  .section-label { font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
-
-  /* nav — matches shared site pattern */
-  nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; background:rgba(10,10,10,0.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(200,169,110,0.15); }
-  .nav-logo { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.1rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--white); text-decoration:none; }
-  .nav-logo span { color:var(--accent); }
-  .nav-links { display:flex; gap:28px; align-items:center; }
-  .nav-links a { font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#888888; text-decoration:none; transition:color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color:#f4f2ef; }
-  .nav-hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; cursor:pointer; padding:4px; background:none; border:none; flex-shrink:0; }
-  .nav-hamburger span { display:block; width:22px; height:2px; background:#f4f2ef; border-radius:2px; transition:all .25s; }
-  .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity:0; }
-  .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-  .mobile-menu { display:none; position:fixed; top:53px; left:0; right:0; background:#0d0d0d; border-bottom:1px solid rgba(200,169,110,0.15); z-index:99; padding:8px 0 16px; }
-  .mobile-menu a { display:block; padding:14px 22px; font-family:'Barlow Condensed',sans-serif; font-size:1.05rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; text-align:center; color:#888; text-decoration:none; border-bottom:.5px solid rgba(255,255,255,0.04); transition:color .2s; }
-  .mobile-menu a:hover { color:#f4f2ef; }
-  .mobile-menu.open { display:block; }
-  .nav-actions { display:flex; gap:12px; align-items:center; }
-  .btn-ghost { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); text-decoration:none; padding:8px 16px; border:1px solid rgba(255,255,255,0.2); border-radius:2px; transition:all 0.2s; white-space:nowrap; background:none; cursor:pointer; }
-  .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
-  .btn-primary { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.9rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--black); background:var(--accent); text-decoration:none; padding:10px 20px; border-radius:2px; border:none; cursor:pointer; transition:all 0.2s; display:inline-block; white-space:nowrap; }
-  .btn-primary:hover { background:var(--accent-dark); transform:translateY(-1px); }
-  .btn-large { font-size:1.1rem; padding:16px 36px; letter-spacing:0.1em; }
-
-  /* ---------- hero ---------- */
-  .hero { padding:calc(90px + 72px) 0 40px; text-align:center; position:relative; }
-  .hero::after { content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:72px; height:3px; background:var(--accent); }
-  .hero-eyebrow { font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:12px; }
-  .hero .kicker { font-family:'Barlow Condensed',sans-serif; font-weight:600; letter-spacing:.02em; font-size:1.3rem; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
-  .hero h1 { font-size:clamp(2.4rem,7vw,4.5rem); font-weight:900; margin:6px 0 18px; line-height:1.08; }
-  .hero .sub { max-width:640px; margin:0 auto; color:var(--muted); font-size:1.05rem; font-weight:300; }
-  .hero .sub strong { color:var(--white); font-weight:500; }
-  .hero .cta { margin-top:32px; }
-  .hero .cta-sub { margin-top:14px; font-size:0.85rem; color:var(--muted); }
-  .hero .cta-sub a { color:var(--accent); text-decoration:none; }
-
-  .stats { padding:44px 0; border-bottom:1px solid rgba(255,255,255,0.08); }
-  .stats .container { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; text-align:center; }
-  .stat b { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:2.4rem; color:var(--accent); line-height:1; }
-  .stat span { display:block; margin-top:6px; font-family:'Barlow Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:0.78rem; color:var(--muted); }
-
-  .head { margin-bottom:48px; }
-  .head h2 { font-size:clamp(1.8rem,4.5vw,2.8rem); font-weight:800; margin-top:10px; }
-  .head p { color:var(--muted); max-width:580px; margin:14px 0 0; font-size:0.98rem; }
-
-  .story p { color:var(--muted); font-size:1rem; max-width:680px; margin:0 0 18px; }
-  .story p:last-child { margin-bottom:0; }
-  .story strong { color:var(--white); font-weight:500; }
-
-  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .path-card { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:2px; padding:32px 28px; }
-  .path-card .tag { font-family:'Barlow Condensed',sans-serif; font-weight:600; color:var(--accent-dark); letter-spacing:.12em; font-size:0.8rem; text-transform:uppercase; }
-  .path-card h3 { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.7rem; text-transform:uppercase; margin:8px 0 12px; }
-  .path-card p { color:var(--muted); font-size:0.92rem; }
-
-  .feature-row { display:flex; align-items:flex-start; gap:20px; padding:20px 8px; border-bottom:1px solid rgba(255,255,255,0.06); }
-  .feature-row:first-of-type { border-top:1px solid rgba(255,255,255,0.06); }
-  .feature-row .num { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:1.8rem; color:rgba(200,169,110,0.35); min-width:42px; line-height:1.2; }
-  .feature-row h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:1.1rem; letter-spacing:.02em; margin-bottom:4px; }
-  .feature-row p { color:var(--muted); font-size:0.9rem; max-width:640px; }
-
-  .who-list { max-width:640px; }
-  .who-list li { color:var(--muted); font-size:0.95rem; padding:6px 0; list-style:none; }
-  .who-list li::before { content:"\2014  "; color:var(--accent-dark); }
-
-  .pricing { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-top:3px solid var(--accent); border-radius:2px; max-width:520px; margin:0 auto; padding:40px 36px; text-align:center; }
-  .pricing .badge { display:inline-block; background:var(--accent); color:var(--black); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.7rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 14px; margin-bottom:18px; }
-  .pricing .value-line { color:var(--muted); font-size:0.82rem; margin-bottom:6px; }
-  .pricing .price { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:3rem; color:var(--white); }
-  .pricing .price .strike { font-size:1.5rem; color:#6f6f6f; text-decoration:line-through; margin-right:10px; font-weight:400; }
-  .pricing .price span { font-size:1.1rem; color:var(--muted); font-family:'Barlow',sans-serif; }
-  .pricing .note { color:var(--accent-dark); font-family:'Barlow Condensed',sans-serif; font-weight:600; letter-spacing:.04em; font-size:0.9rem; margin:10px 0 4px; text-transform:uppercase; }
-  .pricing .spotnum { font-size:0.8rem; color:var(--muted); margin-bottom:24px; }
-  .pricing .guarantee { margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.82rem; color:var(--muted); text-align:left; }
-  .pricing .guarantee strong { color:var(--white); }
-
-  .faq-max { max-width:720px; }
-  .faq-item { padding:22px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
-  .faq-item:first-child { border-top:1px solid rgba(255,255,255,0.06); }
-  .faq-item h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:8px; text-transform:none; }
-  .faq-item p { color:var(--muted); font-size:0.9rem; }
-  .faq-item a { color:var(--accent); }
-
-  .cta-footer { background:var(--black); padding:100px 0; text-align:center; }
-  .cta-footer h2 { font-size:clamp(1.8rem,5vw,3rem); font-weight:900; line-height:1.15; margin-bottom:18px; }
-  .cta-footer .decide { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:1.05rem; text-transform:none; letter-spacing:0; color:var(--muted); margin-bottom:30px; }
-
-  footer { background:#060606; border-top:1px solid rgba(255,255,255,0.06); padding:32px 20px; text-align:center; }
-  .footer-logo { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--white); margin-bottom:12px; }
-  .footer-logo span { color:var(--accent); }
-  .footer-links { display:flex; gap:24px; justify-content:center; margin-bottom:16px; flex-wrap:wrap; }
-  .footer-links a { font-size:0.8rem; color:var(--muted); text-decoration:none; transition:color 0.2s; }
-  .footer-links a:hover { color:var(--accent); }
-  .footer-copy { font-size:0.78rem; color:rgba(136,136,136,0.5); }
-
-  @media(max-width:980px) and (min-width:769px) { .nav-links { display:none; } .nav-hamburger { display:flex; } }
-  @media(max-width:768px) {
-    section { padding:60px 0; }
-    nav { padding:14px 16px; }
-    .nav-logo { font-size:0.9rem; }
-    .nav-links { display:none; }
-    .nav-hamburger { display:flex; }
-    .hero { padding:calc(70px + 52px) 0 32px; }
-    .grid-2 { grid-template-columns:1fr; }
-    .stats .container { grid-template-columns:1fr; gap:20px; }
-    .feature-row { flex-wrap:wrap; }
-    .pricing { padding:30px 22px; }
-    .btn-large { display:block; width:100%; padding:16px 18px; font-size:1rem; white-space:normal; }
-  }
-</style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLMH8N0R14"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QLMH8N0R14');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebuild Club, $29/mo | Always Reddy Athletics</title>
+  <meta name="description" content="Monthly performance programming with strength, conditioning, mobility and running, plus quarterly retests. Built for former athletes with desk jobs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.alwaysreddyathletics.com/club/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.alwaysreddyathletics.com/club/">
+  <meta property="og:title" content="Rebuild Club, $29/mo | Always Reddy Athletics">
+  <meta property="og:description" content="Monthly performance programming with strength, conditioning, mobility and running, plus quarterly retests. Built for former athletes with desk jobs.">
+  <meta property="og:image" content="https://www.alwaysreddyathletics.com/assets/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=20261214">
 </head>
 <body>
-
-<nav>
-  <a href="/" class="nav-logo">Always <span>Reddy</span> Athletics</a>
-  <div class="nav-links">
-    <a href="/">Performance Block</a>
-    <a href="/club/" class="active">Club</a>
-    <a href="/about/">About</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark">AR</span>Always Reddy Athletics</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="site-links" aria-label="Main">
+      <a href="/#block">Performance Block</a>
+      <a href="/club/" aria-current="page">Club</a>
+      <a href="/about/">About</a>
+      <a class="btn btn-gold" href="/baseline/">Free baseline test</a>
+    </nav>
   </div>
-  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+</header>
+<main>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="/" onclick="closeMobileMenu()">Performance Block</a>
-  <a href="/club/" onclick="closeMobileMenu()">Club</a>
-  <a href="/about/" onclick="closeMobileMenu()">About</a>
-</div>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-eyebrow">The Rebuild Club · $29/mo</div>
-    <h1>Keep training <em>like an athlete.</em></h1>
-    <p class="sub">Monthly performance programming — <strong>strength, conditioning, mobility, and running</strong> — with a retest every quarter. Built for former athletes with desk jobs.</p>
-    <div class="cta">
-      <a href="https://www.skool.com/always-reddy-athletics-9861/about" target="_blank" rel="noopener" class="btn-primary btn-large">Join the Rebuild Club – $29/mo</a>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>The Rebuild Club.</h1>
+    <p class="lede">A new 4-week block of performance training every month, with a retest every quarter. Built for former athletes with desk jobs who finished a block and want to keep going.</p>
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-gold" href="https://www.skool.com/always-reddy-athletics-9861/about">Join the Club, $29/mo</a>
+      <a class="btn btn-ghost" href="/#block">Start with the Performance Block</a>
     </div>
-    <div class="cta-sub">Finished a Performance Block? Your first month is free.</div>
+    <p class="btn-note">Bought a Performance Block? Your first month is free. The free tier of the community is open to anyone.</p>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="head">
-      <div class="section-label">What's Inside</div>
-      <h2>Monthly Programming. <em>Quarterly Retests.</em></h2>
-      <p>The Performance Block gets you moving like an athlete again. The Club keeps you there.</p>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What Premium<br>members get.</h2>
+      <p class="lede">The block gets you moving like an athlete again. The Club keeps you there.</p>
     </div>
-
-    <div class="feature-row">
-      <div class="num">01</div>
-      <div><h3>New Training Every Month</h3><p>A fresh 4-week block each month. Strength, conditioning, mobility, and running programmed together — not four separate apps.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="num">02</div>
-      <div><h3>Strength</h3><p>Hinge, squat, push, pull, carry. Gym, dumbbells, or bodyweight versions for every session.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="num">03</div>
-      <div><h3>Conditioning + Running</h3><p>Intervals, tempo work, and engine building that carries over to a race, a rec-league season, or a Hyrox-style event.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="num">04</div>
+    <div class="inside">
+      <div><h3>New training every month</h3><p>A fresh 4-week block with strength, conditioning, mobility and running programmed together.</p></div>
+      <div><h3>Strength library</h3><p>Hinge, squat, push, pull and carry, with gym, dumbbell and bodyweight versions of every session.</p></div>
+      <div><h3>Conditioning and running</h3><p>Intervals, tempo work and engine building that carry over to a race, a rec-league season or a Hyrox-style event.</p></div>
       <div><h3>Mobility</h3><p>Short follow-along sessions that undo the desk and keep you training without breaking down.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="num">05</div>
-      <div><h3>Quarterly Retests</h3><p>Every three months, retest. Same tests, real numbers, so you know the work is working.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="num">06</div>
-      <div><h3>Community + Q&amp;A</h3><p>Train alongside other former athletes. Ask questions, get answers from a coach.</p></div>
+      <div><h3>Quarterly retests</h3><p>The same baseline tests every three months, so you know the work is working.</p></div>
+      <div><h3>Form checks and Q&amp;A</h3><p>Post a video, get feedback. Monthly Q&amp;A with a coach, alongside other former athletes.</p></div>
     </div>
   </div>
 </section>
 
-<section style="background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)">
-  <div class="container">
-    <div class="head">
-      <div class="section-label">Who It's For</div>
-      <h2>Sound Familiar?</h2>
-    </div>
-    <ul class="who-list">
-      <li>You played sports and miss training with a purpose.</li>
-      <li>You work a desk job and have 45–60 minutes a day.</li>
-      <li>You're done with random workouts that don't build toward anything.</li>
-      <li>You finished a Performance Block and want to keep the momentum.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="head">
-      <div class="section-label">Membership</div>
-    </div>
-    <div class="pricing">
-      <div class="badge">Performance Block Buyers: First Month Free</div>
-      <div class="price">$29<span>/mo</span></div>
-      <div class="note">Cancel Anytime</div>
-      <div class="spotnum">Monthly programming · Quarterly retests · Community</div>
-      <a href="https://www.skool.com/always-reddy-athletics-9861/about" target="_blank" rel="noopener" class="btn-primary btn-large">Join the Rebuild Club</a>
-      <div class="guarantee"><strong>Start with the block.</strong> New here? The <a href="/" style="color:var(--accent)">ARA Performance Block</a> ($97) builds your baseline with a custom 12-week plan — and your first Club month is free after.</div>
-    </div>
-  </div>
-</section>
-
-<section style="background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)">
-  <div class="container">
-    <div class="head">
-      <div class="section-label">Questions</div>
-      <h2>Straight Answers</h2>
-    </div>
-    <div class="faq-max">
-      <div class="faq-item">
-        <h3>Is this 1-on-1 coaching?</h3>
-        <p>No. The Club is group programming everyone trains from. If you want a plan built around you, start with the <a href="/">Performance Block</a>.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How much time does it take?</h3>
-        <p>45–60 minutes a day, four to six days a week.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I get my free month?</h3>
-        <p>Buy the Performance Block. Your first month of the Club is free — details come with your plan.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I cancel?</h3>
-        <p>Yes, anytime, from your account settings.</p>
+<section class="sec">
+  <div class="wrap">
+    <div class="price-panel">
+      <div class="price-big">$29<small>/mo</small></div>
+      <div>
+        <h3 style="font-size:2rem;margin-bottom:12px">Or $320 a year. Cancel any time.</h3>
+        <p class="lede" style="margin-bottom:26px">Monthly programming, quarterly retests, form checks and the community. Performance Block buyers get the first month free.</p>
+        <a class="btn btn-gold" href="https://www.skool.com/always-reddy-athletics-9861/about">Join the Rebuild Club</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cta-footer">
-  <div class="container">
-    <h2>Don't stop at week 12. <em>Keep going.</em></h2>
-    <div class="decide">Monthly programming. Quarterly retests. $29/mo.</div>
-    <a href="https://www.skool.com/always-reddy-athletics-9861/about" target="_blank" rel="noopener" class="btn-primary btn-large">Join the Rebuild Club</a>
+<section class="sec">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Questions.</h2>
+    <div class="faq">
+      <details><summary>Is this 1-on-1 coaching?</summary><p>No. The Club is group programming everyone trains from. If you want a plan built around you, start with the <a href="/#block" style="color:var(--gold)">Performance Block</a>.</p></details>
+      <details><summary>How much time does it take?</summary><p>45 to 60 minutes a day, four to six days a week.</p></details>
+      <details><summary>How do I get my free month?</summary><p>Buy the Performance Block. Details for your free Club month come with your plan.</p></details>
+      <details><summary>Not sure where to start?</summary><p>Take the <a href="/baseline/" style="color:var(--gold)">free athletic baseline</a>. You'll get a scored report and a starter week, and you'll know which option fits.</p></details>
+      <details><summary>Can I cancel?</summary><p>Yes, any time, from your Skool account settings.</p></details>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-logo">Always <span>Reddy</span> Athletics</div>
-  <div class="footer-links">
-    <a href="https://www.instagram.com/alwaysreddyathletics/" target="_blank" rel="noopener">Instagram</a>
-    <a href="/contact.html">Contact</a>
-    <a href="/legal.html">Privacy · Terms · Disclaimer</a>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark">AR</span>Always Reddy Athletics</a>
+    <nav aria-label="Footer">
+      <a href="/baseline/">Free baseline test</a>
+      <a href="/club/">Club</a>
+      <a href="/about/">About</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://www.instagram.com/alwaysreddyathletics/" target="_blank" rel="noopener">Instagram</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/legal.html">Privacy, terms and disclaimer</a>
+    </nav>
+    <p>&copy; 2026 Always Reddy Athletics. Pittsburgh, Pennsylvania.</p>
   </div>
-  <div class="footer-copy">© 2026 Always Reddy Athletics · All Rights Reserved · Pennsylvania, USA</div>
 </footer>
-
-<script>
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobile-menu');
-  const btn = document.getElementById('nav-hamburger');
-  const open = menu.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-function closeMobileMenu() {
-  document.getElementById('mobile-menu').classList.remove('open');
-  const btn = document.getElementById('nav-hamburger');
-  btn.classList.remove('open');
-  btn.setAttribute('aria-expanded', 'false');
-}
-</script>
-
+<script src="/assets/site.js?v=20261214"></script>
 </body>
 </html>
