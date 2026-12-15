@@ -65,7 +65,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Run the tests<br>in this order.</h2>
-      <p class="lede">Warm up first: 5 minutes of easy jogging, then leg swings, arm circles and a few practice jumps. Rest 3 to 5 minutes between tests. Skip anything that hurts.</p>
+      <p class="lede">Warm up first: 5 minutes of easy jogging, then leg swings, arm circles and a few practice jumps. Rest 3 to 5 minutes between tests. Skip anything that hurts. Short on time? Push-ups, plank and toe touch take about 8 minutes at home. Send those now and add the jump and mile later.</p>
     </div>
     <div class="tests">
       <div class="test"><div class="n">1</div><div><h3>Broad jump</h3><div class="what">Power</div></div><p class="how">Feet together behind a line, swing your arms, jump forward as far as you can and stick the landing. Measure from the line to your back heel. Best of 3.</p></div>
@@ -81,7 +81,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Score my numbers.</h2>
-      <p class="lede">Your scores update as you type. Rebuild, Solid or Athletic for each test, based on adults about 25 to 45.</p>
+      <p class="lede">Your scores update as you type. Rebuild, Solid or Athletic for each test, based on adults about 25 to 45. Three tests are enough to start.</p>
     </div>
     <div class="scorer">
       <form class="form" id="baseline-form" novalidate>
@@ -254,15 +254,15 @@
       } else { v.textContent = '–'; r.textContent = '–'; r.className = 'rate x'; }
     });
     document.getElementById('filled').textContent = n + ' of 5 tests';
-    document.getElementById('weakest').textContent = n < 5 ? (n ? 'Finish all five tests' : 'Enter your numbers') : AREA[worst];
+    document.getElementById('weakest').textContent = n >= 3 ? AREA[worst] + (n < 5 ? ' (so far)' : '') : (n ? 'Enter at least 3 tests' : 'Enter your numbers');
     var d1 = document.getElementById('day1');
-    if (n === 5) {
+    if (n >= 3) {
       d1.hidden = false;
       document.getElementById('day1-title').textContent = DAY1[worst][0];
       var ol = document.getElementById('day1-list'); ol.innerHTML = '';
       DAY1[worst][1](s).forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     } else d1.hidden = true;
-    buildMessage(s, n === 5 ? AREA[worst] : null);
+    buildMessage(s, n >= 3 ? AREA[worst] : null);
   }
   var msg = '';
   function val(id){ return document.getElementById(id).value.trim(); }
